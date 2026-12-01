@@ -111,6 +111,17 @@ pair on the index page is wired up automatically if present.
 
 ![Site-wide search: find a term across every deck of the course](doc/gif/search.gif)
 
+When single decks are rendered, Quarto never removes the search entries of
+slides that were renamed or deleted, so dead hits pile up. Register the kit's
+cleanup script (Python, standard library only) in your `_quarto.yml`, and every
+render leaves only the entries of slides that exist:
+
+```yaml
+project:
+  type: website
+  post-render: _extensions/rkskmt/cleanslidekit/prune-search-index.py
+```
+
 ### Slide peek (`peek-ui.js`)
 
 ```markdown
