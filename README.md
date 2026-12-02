@@ -139,7 +139,7 @@ deck: Home, search and links to other pages are disabled. Closing it
 were, so nobody wanders off into another deck mid-lecture. Give the target
 slide an explicit id: `## Heading {#slide-id}`.
 
-![Slide peek: one slide from another deck, fully rendered, in a modal](doc/gif/peek.gif)
+![Slide peek: a slide from another deck in a modal; → pages that deck, the back button returns to the linked slide](doc/gif/peek.gif)
 
 ### Code zoom (`slide-ui.js`)
 

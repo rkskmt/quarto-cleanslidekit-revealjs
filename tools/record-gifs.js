@@ -21,6 +21,22 @@ const OUT = path.join(__dirname, 'videos');
 
 // Injected into every page: cursor dot follows mousemove, toast shows keys.
 const overlay = () => {
+  // Inside an iframe (a peek): pass the pointer and keys to the top page's
+  // overlay, so the GIF shows one cursor and one toast. The frame is
+  // same-origin while recording, so window.top is reachable.
+  if (window !== window.top) {
+    window.addEventListener('mousemove', e => {
+      const ov = window.top.__overlay, f = window.frameElement;
+      if (!ov || !f) return;
+      const r = f.getBoundingClientRect();
+      ov.move(e.clientX + r.left, e.clientY + r.top);
+    }, true);
+    window.addEventListener('keydown', e => {
+      const ov = window.top.__overlay;
+      if (ov) ov.key(e);
+    }, true);
+    return;
+  }
   const mk = () => {
     if (document.getElementById('__cursor')) return;
     const c = document.createElement('div');
@@ -42,17 +58,11 @@ const overlay = () => {
       t.textContent = txt; t.style.display = 'block';
       clearTimeout(tmr); tmr = setTimeout(() => { t.style.display = 'none'; }, 1000);
     };
-    window.addEventListener('mousemove', e => {
+    const move = (x, y) => {
       c.style.display = 'block';
-      c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px';
-    }, true);
-    window.addEventListener('mousedown', () => {
-      c.style.transform = 'translate(-50%,-50%) scale(0.55)';
-    }, true);
-    window.addEventListener('mouseup', () => {
-      c.style.transform = 'translate(-50%,-50%) scale(1)';
-    }, true);
-    window.addEventListener('keydown', e => {
+      c.style.left = x + 'px'; c.style.top = y + 'px';
+    };
+    const key = e => {
       if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return;
       // typing into a field is visible in the field itself — no toast
       const el = e.target;
@@ -60,7 +70,16 @@ const overlay = () => {
       const names = { ArrowDown: '↓', ArrowUp: '↑', ArrowLeft: '←',
                       ArrowRight: '→', Escape: 'Esc', ' ': 'Space' };
       show((e.ctrlKey ? 'Ctrl + ' : '') + (names[e.key] || e.key));
+    };
+    window.__overlay = { move, key };
+    window.addEventListener('mousemove', e => move(e.clientX, e.clientY), true);
+    window.addEventListener('mousedown', () => {
+      c.style.transform = 'translate(-50%,-50%) scale(0.55)';
     }, true);
+    window.addEventListener('mouseup', () => {
+      c.style.transform = 'translate(-50%,-50%) scale(1)';
+    }, true);
+    window.addEventListener('keydown', key, true);
     window.addEventListener('wheel', e => { if (e.ctrlKey) show('Ctrl + scroll'); }, true);
   };
   if (document.body) mk(); else document.addEventListener('DOMContentLoaded', mk);
@@ -116,7 +135,7 @@ const demos = {
     await waitDeck(page); await sleep(2600);
   },
 
-  // .peek link -> single-slide modal -> Esc
+  // .peek link -> modal -> → pages the peeked deck -> back button -> Esc
   'peek': async (page) => {
     await page.goto(BASE + 'gradient-descent.html#/recap');
     await waitDeck(page); await sleep(1400);
@@ -124,7 +143,12 @@ const demos = {
     await glide(page, link); await sleep(800);
     await link.click();
     await page.waitForSelector('#peek-modal.peek-open', { timeout: 10000 });
-    await sleep(4200);  // let the inner deck boot + MathJax typeset
+    await sleep(3600);  // let the inner deck boot + MathJax typeset
+    await page.keyboard.press('ArrowRight'); await sleep(2000);
+    const back = page.locator('#peek-home');
+    await back.waitFor({ state: 'visible', timeout: 5000 });
+    await glide(page, back); await sleep(700);
+    await back.click(); await sleep(2000);
     await page.keyboard.press('Escape'); await sleep(1800);
   },
 
