@@ -128,13 +128,16 @@ project:
 [Last week's recap](other-deck.qmd#slide-id){.peek}
 ```
 
-opens **that one slide** from another deck in a modal overlay. The target
-deck really loads (in an iframe), so MathJax, Plotly, code highlighting —
-everything — renders exactly as in the original. But all navigation inside
-the peek is disabled: students glance, remember, close (<kbd>Esc</kbd> /
-backdrop / ×), and are right back where they were — no wandering off into
-another deck mid-lecture. Give the target slide an explicit id:
-`## Heading {#slide-id}`.
+opens **that slide** from another deck in a modal overlay. The target
+deck really loads (in an iframe), so MathJax, Plotly and code highlighting
+render exactly as in the original. When one slide is not enough context,
+students can page through that deck inside the peek (‹ › and the arrow
+keys, or the slide list with <kbd>t</kbd>); a **Back to linked slide**
+button in the header takes them back. Nothing in the peek leads out of that
+deck: Home, search and links to other pages are disabled. Closing it
+(<kbd>Esc</kbd> / backdrop / ×) always lands them right back where they
+were, so nobody wanders off into another deck mid-lecture. Give the target
+slide an explicit id: `## Heading {#slide-id}`.
 
 ![Slide peek: one slide from another deck, fully rendered, in a modal](doc/gif/peek.gif)
 
