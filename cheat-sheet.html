@@ -6,8 +6,8 @@
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="CleanSlideKit">
   <title>Machine Learning 101 – Cheat sheet</title>
@@ -17,10 +17,16 @@
   <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -29,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-d3a26a7442888a116b43ccec6150e9c5.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-f73900642b947ff7c946332e8eb6f3e3.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -162,6 +168,15 @@
             config.math.config = config.math.config.replace("_HTML", "_CHTML");
             config.math.CommonHTML = { scale: 127, matchFontHeight: false };
           }
+          // A ruled or network lecture index lays itself out at the
+          // window's width (custom.css). reveal.js's slide view
+          // fixes every slide at 1280x720 and scales it, and reveal.js
+          // switches to the scroll view only below 435px, so open such
+          // a page in the scroll view at every width. Quarto calls
+          // initialize at the end of <body>, so the page is parsed.
+          if (config && document.querySelector(".lectures.ruled, .lectures.network")) {
+            config.view = "scroll";
+          }
           return initialize.call(this, config);
         };
       }
@@ -173,6 +188,7 @@
   <script src="peek-ui.js" defer=""></script>
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
+  <script src="network-ui.js" defer=""></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -185,7 +201,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-CleanSlideKit 
+CleanSlideKit
 </div>
 </div>
 </div>
@@ -219,6 +235,131 @@ CleanSlideKit
 <div class="takeaway">
 <p>One slide, one key message.</p>
 </div>
+<p>Add <code>.dark</code> for white text on a black fill:</p>
+<div class="takeaway dark">
+<p>One slide, one key message.</p>
+</div>
+<p>Add <code>title</code> for a small tag on the frame’s shoulder:</p>
+<div class="takeaway">
+<div class="takeaway-title">
+In short
+</div>
+<p>One slide, one key message.</p>
+</div>
+</div>
+</section>
+<section id="table-rules" class="slide level2">
+<h2>Table rules</h2>
+<div class="slide-body">
+<p>Wrap a table in <code>.table-style</code> to set its rules and header alignment:</p>
+<div class="table-style" style="--csk-first-col-rule:3px;--csk-head-rule:3px">
+<table class="caption-top">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Metric</th>
+<th class="csk-col-rule" style="text-align: center;">Meaning</th>
+<th style="text-align: center;">Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Accuracy</strong></td>
+<td class="csk-col-rule">correct predictions over all predictions</td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{TP+TN}{TP+FP+FN+TN}\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Precision</strong></td>
+<td class="csk-col-rule">true among those predicted positive</td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{TP}{TP+FP}\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Recall</strong></td>
+<td class="csk-col-rule">found among those actually positive</td>
+<td style="text-align: center;"><span class="math inline">\(\dfrac{TP}{TP+FN}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="mini-slide" class="slide level2">
+<h2>Mini slide</h2>
+<div class="slide-body">
+<p>Use <code>.mini-slide</code> to draw a slide inside a slide, such as a sample of the slides students hand in:</p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="mini-slide">
+<div class="mini-slide-page" data-label="Sample">
+<div class="mini-title">
+<p>Problem</p>
+</div>
+<div class="mini-row">
+<div class="mini-col">
+<ul>
+<li><strong>Persona</strong>: a second-year student who commutes by train</li>
+<li><strong>Pain</strong>: every subject announces its deadlines through a different channel</li>
+</ul>
+</div>
+<div class="mini-fig">
+<p><span class="mini-chip">Math: in class</span> <span class="mini-chip">English: e-mail</span> ↓ <span class="mini-chip warn">Missed deadline</span></p>
+</div>
+</div>
+<div class="mini-foot">
+<p>Presenter: Aoki</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:40%;">
+<ul>
+<li>Ordinary markdown inside</li>
+<li>The text scales with the frame</li>
+<li><code>width</code>, <code>ratio</code>, <code>text</code>, <code>accent</code> and <code>label</code> set the frame</li>
+</ul>
+</div></div>
+</div>
+</section>
+<section id="mini-slide-options" class="slide level2">
+<h2>Mini slide options</h2>
+<div class="slide-body">
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="mini-slide cover" style="width: 90%; margin-left: auto; margin-right: auto; --mini-accent: #c0392b;">
+<div class="mini-slide-page">
+<div class="mini-title">
+<p>Deadline Board</p>
+</div>
+<p>An app that keeps every deadline in one list</p>
+<p>Team A<br>
+Aoki, Inoue, Ueda</p>
+</div>
+</div>
+<div class="caption-note center">
+<p><code>.cover</code>: a title page</p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="mini-slide" style="width: 60%; margin-left: auto; margin-right: auto; --mini-ratio: 4 / 3; --mini-width-pt: 720; --mini-text: 28; --mini-accent: #2e7d32;">
+<div class="mini-slide-page" data-label="4:3">
+<div class="mini-title">
+<p>Concept</p>
+</div>
+<div class="mini-lead">
+<p>Open it, see what is due</p>
+</div>
+<ul>
+<li>One list for every subject</li>
+<li>Sorted by deadline</li>
+</ul>
+</div>
+</div>
+<div class="caption-note center">
+<p><code>ratio="4:3"</code>, <code>text="28"</code>, <code>accent</code></p>
+</div>
+</div></div>
 
 
 <div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden">
@@ -229,7 +370,7 @@ CleanSlideKit
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<!-- -->
 </div>
 </div></div>
 

@@ -95,7 +95,28 @@
     "href": "cheat-sheet.html#takeaway-box",
     "title": "Cheat sheet",
     "section": "Takeaway box",
-    "text": "Takeaway box\n\nUse .takeaway for the one sentence students should retain from the slide:\n\nOne slide, one key message."
+    "text": "Takeaway box\n\nUse .takeaway for the one sentence students should retain from the slide:\n\nOne slide, one key message.\n\nAdd .dark for white text on a black fill:\n\nOne slide, one key message.\n\nAdd title for a small tag on the frame’s shoulder:\n\n\nIn short\n\nOne slide, one key message."
+  },
+  {
+    "objectID": "cheat-sheet.html#table-rules",
+    "href": "cheat-sheet.html#table-rules",
+    "title": "Cheat sheet",
+    "section": "Table rules",
+    "text": "Table rules\n\nWrap a table in .table-style to set its rules and header alignment:\n\n\n\n\n\n\n\n\n\nMetric\nMeaning\nFormula\n\n\n\n\nAccuracy\ncorrect predictions over all predictions\n\\(\\dfrac{TP+TN}{TP+FP+FN+TN}\\)\n\n\nPrecision\ntrue among those predicted positive\n\\(\\dfrac{TP}{TP+FP}\\)\n\n\nRecall\nfound among those actually positive\n\\(\\dfrac{TP}{TP+FN}\\)"
+  },
+  {
+    "objectID": "cheat-sheet.html#mini-slide",
+    "href": "cheat-sheet.html#mini-slide",
+    "title": "Cheat sheet",
+    "section": "Mini slide",
+    "text": "Mini slide\n\nUse .mini-slide to draw a slide inside a slide, such as a sample of the slides students hand in:\n\n\n\n\n\nProblem\n\n\n\n\nPersona: a second-year student who commutes by train\nPain: every subject announces its deadlines through a different channel\n\n\n\nMath: in class English: e-mail ↓ Missed deadline\n\n\n\nPresenter: Aoki\n\n\n\n\n\nOrdinary markdown inside\nThe text scales with the frame\nwidth, ratio, text, accent and label set the frame"
+  },
+  {
+    "objectID": "cheat-sheet.html#mini-slide-options",
+    "href": "cheat-sheet.html#mini-slide-options",
+    "title": "Cheat sheet",
+    "section": "Mini slide options",
+    "text": "Mini slide options\n\n\n\n\n\n\nDeadline Board\n\nAn app that keeps every deadline in one list\nTeam A\nAoki, Inoue, Ueda\n\n\n\n.cover: a title page\n\n\n\n\n\nConcept\n\n\nOpen it, see what is due\n\n\nOne list for every subject\nSorted by deadline\n\n\n\n\nratio=\"4:3\", text=\"28\", accent"
   },
   {
     "objectID": "gradient-descent.html#recap",

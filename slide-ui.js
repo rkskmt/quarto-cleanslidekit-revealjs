@@ -27,6 +27,9 @@
     var counterInit = false;
     var codeExpandInit = false;
     var scrollHintInit = false;
+    var indexSnapInit = false;
+    var scrollExitInit = false;
+    var scrollTargetInit = false;
     var codeZoomFontSize = 2.2;
     var codeZoomPanMode = false;
     var codeZoomDragging = false;
@@ -112,10 +115,6 @@
       } catch (e) {}
     }
 
-    function isFirstSlide() {
-      return Reveal.getIndices().h === 0 && Reveal.getIndices().v === 0;
-    }
-
     function goHome() {
       try { sessionStorage.setItem('lastSlide', window.location.href); } catch (e) {}
       window.location.href = './index.html';
@@ -149,12 +148,10 @@
       btn.classList.add('nav-pressed');
       setTimeout(function() { btn.classList.remove('nav-pressed'); }, 220);
       initCounter();
+      // Prev on the first slide stays put (the button is drawn disabled
+      // there); leaving the deck is the Home button's job only.
       if (btn.id === 'nav-prev') {
-        if (isFirstSlide()) {
-          goHome();
-        } else {
-          Reveal.prev();
-        }
+        Reveal.prev();
       }
       if (btn.id === 'nav-next') {
         if (isIndexPage()) {
@@ -460,9 +457,6 @@
         // locked-down deck) disables Reveal's keyboard; this handler must stand
         // down with it, or arrows navigate the page out from under the modal.
         if (Reveal.getConfig && Reveal.getConfig().keyboard === false) return;
-        if (isFirstSlide() && (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp')) {
-          goHome();
-        }
         if (isIndexPage() && (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown')) {
           goBack();
         }
@@ -615,12 +609,98 @@
       } catch (e) {}
     }
 
+    // The lecture index is one tall slide in reveal.js's scroll view (at every
+    // width for the ruled and network layouts, below 435px for cards). The
+    // view's default mandatory snapping has only the top and the last screen
+    // to land on, so a reader cannot stop anywhere in between.
+    function disableIndexScrollSnap() {
+      try {
+        if (indexSnapInit || !isIndexPage() || !window.Reveal || !Reveal.on) return;
+        indexSnapInit = true;
+        var disable = function() { Reveal.configure({ scrollSnap: false }); };
+        if (Reveal.isReady && Reveal.isReady()) {
+          disable();
+        } else {
+          Reveal.on('ready', disable);
+        }
+      } catch (e) {}
+    }
+
+    // WORKAROUND for reveal.js 5.1.0. Leaving the scroll view (a phone turned
+    // from portrait to landscape) replaces the slides with an HTML string saved
+    // before MathJax, the tabsets and the lightbox ran, so formulas fall back
+    // to raw TeX and tabs and image zoom stop working. The proper fix belongs
+    // in reveal.js: keep the live nodes instead of restoring
+    // slideHTMLBeforeActivation. Until then, reload on that switch; the URL
+    // hash keeps the current slide. The qmd-web plugin keeps a deck in an
+    // editor's frame out of the scroll view, so live edits never reach this.
+    function initScrollExitReload() {
+      try {
+        if (scrollExitInit || !window.Reveal || !Reveal.on || !Reveal.isScrollView) return;
+        scrollExitInit = true;
+        var wasScroll = false;
+        var check = function() {
+          var isScroll = Reveal.isScrollView();
+          if (wasScroll && !isScroll) {
+            document.documentElement.style.visibility = 'hidden';
+            location.reload();
+            return;
+          }
+          wasScroll = isScroll;
+        };
+        var start = function() {
+          wasScroll = Reveal.isScrollView();
+          // Runs after reveal.js's own resize handler has switched the view.
+          window.addEventListener('resize', function() { setTimeout(check, 0); });
+        };
+        if (Reveal.isReady && Reveal.isReady()) {
+          start();
+        } else {
+          Reveal.on('ready', start);
+        }
+      } catch (e) {}
+    }
+
+    // WORKAROUND for reveal.js 5.1.0. A deck opened in the scroll view with a
+    // slide in its URL scrolls before the pages have their height, lands on an
+    // earlier slide and overwrites the URL with it. The proper fix belongs in
+    // reveal.js: apply the URL after the pages are laid out. Until then, take
+    // the slide from the navigation entry, which keeps the URL as it was opened.
+    function openScrollViewTarget() {
+      try {
+        if (scrollTargetInit || !window.Reveal || !Reveal.on || !Reveal.isScrollView) return;
+        scrollTargetInit = true;
+        if (isIndexPage()) return;
+        var entry = performance.getEntriesByType('navigation')[0];
+        if (!entry || entry.type !== 'navigate') return;
+        var match = entry.name.match(/#\/([^\/]+)$/);
+        if (!match) return;
+        var id = decodeURIComponent(match[1]);
+        var go = function() {
+          if (!Reveal.isScrollView()) return;
+          var slide = document.getElementById(id);
+          var page = slide && slide.closest('.scroll-page');
+          if (!page) return;
+          page.scrollIntoView({ block: 'start', behavior: 'instant' });
+          history.replaceState(null, '', '#/' + match[1]);
+        };
+        if (Reveal.isReady && Reveal.isReady()) {
+          setTimeout(go, 0);
+        } else {
+          Reveal.on('ready', function() { setTimeout(go, 0); });
+        }
+      } catch (e) {}
+    }
+
     function setup() {
       try {
         new MutationObserver(function() {
           createHome();
           addCodeExpandButtons();
           initScrollHint();
+          disableIndexScrollSnap();
+          initScrollExitReload();
+          openScrollViewTarget();
           if (document.querySelector('.reveal > .footer')) {
             createNav();
             if (window.Reveal && Reveal.isReady()) initCounter();
@@ -632,6 +712,9 @@
         fixDataUriLightbox();
         initTabsetMemory();
         initScrollHint();
+        disableIndexScrollSnap();
+        initScrollExitReload();
+        openScrollViewTarget();
       } catch (e) {}
     }
 
