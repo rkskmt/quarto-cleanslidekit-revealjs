@@ -97,7 +97,9 @@ side drawer listing every slide title — built straight from the DOM, no
 thumbnail rendering, so it opens instantly even on long decks.
 <kbd>↑</kbd><kbd>↓</kbd> + <kbd>Enter</kbd> to jump, <kbd>Esc</kbd> to close.
 Break slides render as section dividers, badge slides get a colored dot, and
-the current slide is highlighted and scrolled into view.
+the current slide is highlighted and scrolled into view. A formula in a title
+shows as MathJax draws it on the slide, typeface included (`\mathcal{N}`,
+`\mathbb{w}`).
 
 ![Slide-list drawer: t to open, arrows + Enter to jump](doc/gif/toc-drawer.gif)
 
