@@ -18,6 +18,9 @@ Inline $e^{i\pi} + 1 = 0$ and display:
 
 $$\int_0^1 x^2 \, dx = \frac{1}{3}$$
 
+Double-struck letters, small ones included: $\mathbb{w} = (w_1,\ w_2)$,
+$z = \mathbb{x} \cdot \mathbb{w} + b$, $\mathbb{h} = \mathrm{ReLU}(\mathbb{x}W_1 + \mathbb{b}_1)$, $\mathbb{R}^n$.
+
 ::: {.takeaway}
 Use one prominent sentence to close the slide.
 :::

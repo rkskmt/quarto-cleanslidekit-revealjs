@@ -15,6 +15,8 @@ example.html
 /badge-ui.js
 /toc-ui.js
 /network-ui.js
+/double-struck.js
+/double-struck.woff2
 
 # OS / editor
 .DS_Store

@@ -549,6 +549,15 @@ format:
 (Note: Quarto's reveal math plugin hardcodes the `TeX-AMS_HTML-full` config and
 ignores `?config=` query overrides — vendor the matching v2.7.9 build.)
 
+**Double-struck letters.** MathJax v2's own fonts hold double-struck capitals
+only, so `\mathbb{w}` would come out as a plain upright w. The theme ships a
+6 KB font with the double-struck letters of DejaVu Serif (`double-struck.woff2`,
+loaded by `double-struck.js`), so `\mathbb{}` gives a double-struck glyph for
+every Latin letter, small or capital: `$\mathbb{w} = (w_1,\ w_2)$`. The capitals
+come from the same font, so `\mathbb{R}` looks like `\mathbb{w}`. A deck that
+uses no `\mathbb{}` never downloads the font. To rebuild it, see
+[`tools/double-struck`](tools/README.md#double-struck).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Theme derived from

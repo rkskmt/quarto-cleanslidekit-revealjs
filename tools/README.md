@@ -10,6 +10,22 @@ Re-records the README demo GIFs from the [`sample/`](../sample/) course with
 playwright-core (see the usage comment at the top of the script). Run it after
 UI changes so the GIFs stay honest.
 
+## double-struck
+
+Builds `_extensions/cleanslidekit/double-struck.woff2` (the font behind
+`\mathbb{}`), its license file, and the metrics table in `double-struck.js`:
+
+```bash
+pip install fonttools brotli
+python tools/double-struck/build.py /path/to/DejaVuSerif.ttf
+```
+
+The shipped font comes from DejaVu Serif 2.37. The tool maps the double-struck
+letters onto A-Z / a-z and scales them to MathJax's TeX fonts (small letters to
+the x-height of `MathJax_Math-Italic`, capitals to the cap height of
+`MathJax_AMS`). A different DejaVu version may draw other glyphs: look at a
+rendered deck before committing the result.
+
 ## qmd2pdf
 
 Turn a CleanSlideKit (or any reveal.js) Quarto deck into a real, vector,
