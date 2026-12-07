@@ -63,7 +63,9 @@ def height(font, code_point):
 
 
 def build(source):
-    font = TTFont(source)
+    # Keep the source's timestamps, so that rebuilding from the same source
+    # writes the same bytes.
+    font = TTFont(source, recalcTimestamp=False)
     upm = font["head"].unitsPerEm
     missing = [chr(cp) for cp in [*CAPITALS.values(), *SMALL.values()]
                if cp not in font.getBestCmap()]
