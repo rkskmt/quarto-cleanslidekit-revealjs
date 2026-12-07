@@ -555,8 +555,10 @@ only, so `\mathbb{w}` would come out as a plain upright w. The theme ships a
 loaded by `double-struck.js`), so `\mathbb{}` gives a double-struck glyph for
 every Latin letter, small or capital: `$\mathbb{w} = (w_1,\ w_2)$`. The capitals
 come from the same font, so `\mathbb{R}` looks like `\mathbb{w}`. A deck that
-uses no `\mathbb{}` never downloads the font. To rebuild it, see
-[`tools/double-struck`](tools/README.md#double-struck).
+uses no `\mathbb{}` never downloads the font. The font also carries each letter
+at its own Unicode code point (𝕨 is U+1D568), so text outside MathJax can use
+it too, for example a diagram filter that embeds it in an SVG. To rebuild it,
+see [`tools/double-struck`](tools/README.md#double-struck).
 
 ## License
 

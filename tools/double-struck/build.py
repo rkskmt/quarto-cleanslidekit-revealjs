@@ -3,8 +3,10 @@
 MathJax v2's TeX fonts hold double-struck capitals only, so \\mathbb{w}
 renders an upright w. This tool takes the double-struck letters of a
 DejaVu font, maps them onto A-Z / a-z (MathJax looks up the double-struck
-variant by those code points), scales the small letters to the TeX
-x-height and the capitals to the TeX cap height, and writes:
+variant by those code points) and onto their own Unicode code points (for
+text that writes the letter itself, such as a D2 diagram), scales the
+small letters to the TeX x-height and the capitals to the TeX cap height,
+and writes:
 
   _extensions/cleanslidekit/double-struck.woff2         the font
   _extensions/cleanslidekit/double-struck.LICENSE.txt   its license
@@ -28,6 +30,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._c_m_a_p import cmap_format_4, cmap_format_12
 
 EXT = Path(__file__).resolve().parents[2] / "_extensions" / "cleanslidekit"
 
@@ -104,10 +107,21 @@ def build(source):
                                     round(advance * k), round(glyph.xMin * k),
                                     round(glyph.xMax * k)]
 
-    tables = [t for t in font["cmap"].tables if t.isUnicode() and t.format == 4]
-    for table in tables:
-        table.cmap = dict(letters)
-    font["cmap"].tables = tables
+    # Map each glyph twice: at its ASCII letter for MathJax, and at its own
+    # Unicode code point (U+1D552 for the small w) for text that writes
+    # the letter itself, such as a D2 diagram's SVG. Code points past
+    # U+FFFF need a format 12 subtable; format 4 keeps the BMP ones.
+    unicode = dict(letters)
+    for case_table in (CAPITALS, SMALL):
+        for letter, code_point in case_table.items():
+            unicode[code_point] = letters[ord(letter)]
+    bmp = cmap_format_4(4)
+    bmp.platformID, bmp.platEncID, bmp.language = 3, 1, 0
+    bmp.cmap = {cp: g for cp, g in unicode.items() if cp <= 0xFFFF}
+    full = cmap_format_12(12)
+    full.platformID, full.platEncID, full.language = 3, 10, 0
+    full.cmap = unicode
+    font["cmap"].tables = [bmp, full]
 
     asc, desc = round(ASCENT * upm / 1000), round(DESCENT * upm / 1000)
     hhea, os2 = font["hhea"], font["OS/2"]
