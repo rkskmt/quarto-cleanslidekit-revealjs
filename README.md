@@ -456,6 +456,14 @@ color-coded lecture cards — no inline CSS, just classes:
   `network-active` (hover) and `network-line` (lines) take a hex colour,
   `network-line-width` takes 0.25 to 6 (px) and `network-node-size` takes 24
   to 72 (px).
+- **Attention lines:** `network-lines: attention` keeps the network
+  layout's columns and nodes but draws causal attention instead: each
+  lecture is joined to every lecture before it, by a line as wide and as dark
+  as its weight. Hovering a node lights up the earlier lectures as far as
+  their weights go, with each weight beside its node. The weights are a
+  made-up but stable pattern (a softmax that favours the lecture itself, the
+  one just before it and its own category), not computed from the decks.
+  `network-lines: full` (the default) keeps the fully connected layers.
 - **Term tabs** — split a long index (e.g. two semesters) by wrapping the
   grids in Quarto's native tabset; it renders as a compact segmented control
   and the selected term is remembered when students come back:
